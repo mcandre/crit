@@ -48,7 +48,7 @@
                     <p>crit builds Rust executables for various and sundry platforms.</p>
                     <h1 id="example"><a class="header-anchor" href="#example">Example</a></h1>
                     <p>You are a starfish who lives under a rock. Let's setup an answering machine for anyone who calls.</p>
-                   <h2 id="example-Cargo.toml"><a class="header-anchor" href="#example-Cargo.toml">Cargo.toml</a></h2>
+                   <h2 id="Cargo.toml"><a class="header-anchor" href="#Cargo.toml">Cargo.toml</a></h2>
                     <pre>[package]
 name = "voicemail"
 description = "Leedle leedle leedle lee"
@@ -63,13 +63,13 @@ exclude = [
 [[bin]]
 name = "voicemail"
 path = "voicemail.rs"</pre>
-                    <h2 id="example-voicemail.rs"><a class="header-anchor" href="#example-voicemail.rs">voicemail.rs</a></h2>
+                    <h2 id="voicemail.rs"><a class="header-anchor" href="#voicemail.rs">voicemail.rs</a></h2>
                     <pre>fn main() {
     println!("No, this is Patrick!")
 }
 </pre>
                     <p>Answering machines come in a variety of hardware targets. Let's extend support to GNU/Linux on ARM and Intel chips.</p>
-                    <h2 id="example-crit.toml"><a class="header-anchor" href="#example-crit.toml">crit.toml</a></h2>
+                    <h2 id="crit.toml"><a class="header-anchor" href="#crit.toml">crit.toml</a></h2>
                     <pre>banner = "voicemail"
 #
 # cross_args = []
