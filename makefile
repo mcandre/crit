@@ -13,6 +13,7 @@
 	doc \
 	install \
 	lint \
+	mandoc \
 	publish \
 	rustfmt \
 	test \
@@ -59,6 +60,9 @@ lint: \
 	clippy \
 	doc \
 	rustfmt
+
+mandoc: man/man1/crit.1
+	mandoc -T html -O style=mandoc.css man/man1/crit.1 >docs/mandoc/crit.html
 
 publish:
 	cargo publish

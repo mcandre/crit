@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>crit: Guide</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Play:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="pastel.css">
+    <link rel="stylesheet" href="icons.css">
+</head>
+<body>
+    <div class="page-shell">
+        <aside id="toc-sidebar" class="toc-sidebar collapse">
+            <button class="sidebar-close" type="button" data-bs-toggle="collapse" data-bs-target="#toc-sidebar" aria-expanded="true" aria-controls="toc-sidebar" aria-label="Close Table of Contents">
+                <i class="bi bi-x"></i>
+            </button>
+            <div class="toc-sidebar-scrollbox">
+                <ul class="m-0" data-toc></ul>
+            </div>
+        </aside>
+        <div class="page-main">
+            <button class="sidebar-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#toc-sidebar" aria-expanded="false" aria-controls="toc-sidebar" aria-label="Toggle Table of Contents">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="px-4 pt-4">
+                <div class="text-center">
+                    <h1 id="logo"><a class="btn btn-lg border-0 btn-outline-danger btn-no-hover" href="./">crit</a></h1>
+                    <p>
+                        <a href="install.html" class="me-2 text-nowrap"><i class="bi bi-lightning-charge me-1"></i>Install</a>
+                        <a href="guide.html" class="me-2 text-nowrap"><i class="bi bi-map-fill me-1"></i>Guide</a>
+                        <a href="https://github.com/mcandre/crit" class="me-2 text-nowrap"><i class="bi bi-github me-1"></i>GitHub</a>
+                    </p>
+                    <p><em>Rust meta compiler</em></p>
+                </div>
+            </div>
+            <div class="px-4 pt-2">
+                <div class="mx-auto w-75">
+                    <h1 id="guide"><a class="header-anchor" href="#guide">Guide</a></h1>
+                    <p>How to use crit.</p>
+                    <p><a href="mandoc/crit.html"><i class="bi bi-journal-text me-1"></i>man page</a></p>
+                    <h1 id="about"><a class="header-anchor" href="#about">About</a></h1>
+                    <p>crit builds Rust executables for various and sundry platforms.</p>
+                    <h1 id="example"><a class="header-anchor" href="#example">Example</a></h1>
+                    <p>You are a starfish who lives under a rock. Let's setup an answering machine for anyone who calls.</p>
+                   <h2 id="example-Cargo.toml"><a class="header-anchor" href="#example-Cargo.toml">Cargo.toml</a></h2>
+                    <pre>[package]
+name = "voicemail"
+description = "Leedle leedle leedle lee"
+version = "0.0.1"
+edition = "2024"
+authors = ["Patrick Star <patrick.star@rock.local>"]
+license = "0BSD"
+exclude = [
+    ".crit",
+]
+
+[[bin]]
+name = "voicemail"
+path = "voicemail.rs"</pre>
+                    <h2 id="example-voicemail.rs"><a class="header-anchor" href="#example-voicemail.rs">voicemail.rs</a></h2>
+                    <pre>fn main() {
+    println!("No, this is Patrick!")
+}
+</pre>
+                    <p>Answering machines come in a variety of hardware targets. Let's extend support to GNU/Linux on ARM and Intel chips.</p>
+                    <h2 id="example-crit.toml"><a class="header-anchor" href="#example-crit.toml">crit.toml</a></h2>
+                    <pre>banner = "voicemail"
+#
+# cross_args = []
+#
+# Targets
+# rustup target list
+#
+arch   = [ "aarch64", "x86_64" ]
+vendor = [ "unknown" ]
+os     = [ "linux" ]
+abi    = [ "gnu" ]</pre>
+                    <p>Cross Compile:</p>
+                    <pre>% crit
+% ls .crit/bin/voicemail
+aarch64-unknown-linux-gnu
+x86_64-unknown-linux-gnu</pre>
+                    <div class="alert alert-success" role="alert-info">
+                        <span><i class="bi bi-info-circle me-1"></i>Test executables with <a href="https://www.docker.com/">containers</a>, VM's, emulators, or dedicated hardware.</span>
+                    </div>
+                    <h1 id="debrief"><a class="header-anchor" href="#debrief">Debrief</a></h1>
+                    <p>What have we accomplished so far?</p>
+                    <ul>
+                        <li>Write an app.</li>
+                        <li>Configure crit.</li>
+                        <li>Cross compile executables.</li>
+                    </ul>
+                    <p>There's plenty more space to explore! Try compiling <code>musl</code> executables.</p>
+                    <p>crit is platform agnostic. If you can arrange a <a href="https://github.com/cross-rs/cross">cross</a> compatible toolchain, then we can build it.</p>
+                    <h1 id="faq"><a class="header-anchor" href="#faq">FAQ</a></h1>
+                    <h2 id="faq-broken-targets"><a class="header-anchor" href="#faq-broken-targets">Help, some targets are broken?</a></h2>
+                    <p>Check that your project is able to build with conventional <code>cross</code> or <code>cargo</code> commands against a single target. A project that does not compile against a single target, will naturally have difficulty when attempting to cross-compile for multiple targets.</p>
+                    <p>Note that Rust introduces new, under-supported targets all the time. We try to keep up, but sometimes we miss a few of these. Regardless, you can declare which targets are disabled, by configuring custom patterns.</p>
+                    <p>Some targets may lack stock support for the Rust <code>std</code> library. This is common for bare metal or embedded targets. For these kinds of targets, you have several strategies for resolution:</p>
+                    <ul>
+                        <li>Provide a <code>std</code> implementation. Reach out to specialists for the specific target involved.</li>
+                        <li>Avoid using the <code>std</code> library, in both your code, as well as the dependency tree. This is actually common practice for many Rust projects, as an proactive stance on embedded development support.</li>
+                        <li>Disable undesired targets.</li>
+                    </ul>
+                    <h2 id="faq-frozen"><a class="header-anchor" href="#faq-frozen">Help, cross compilation appears frozen?</a></h2>
+                    <p>crit hides a lot of compiler noise. While a target is building, you can use common Docker commands to inspect the compilation process:</p>
+                    <ul>
+                        <li><code>docker ps -a</code></li>
+                        <li><code>docker logs [--follow] &lt;container id&gt;</code></li>
+                    </ul>
+                    <h2 id="faq-slow"><a class="header-anchor" href="#faq-slow">Help, cross compilation is slow?</a></h2>
+                    <p>Yes, it sure is! Almost as slow as using Virtual Machines for cross compilation.</p>
+                    <p>Rustaceans come to expect that the Rust compiler is analytical, spending more time optimizing programs, so that the final binaries will run safer and faster. The Rust compiler often taking a long time to compile each individual target.</p>
+                    <p>Naturally, when cross-compiling multiple targets, that time multiplies by the number of targets.</p>
+                    <p>Some cross-compilation performance tips:</p>
+                    <ul>
+                        <li>Tune your Docker setup</li>
+                        <li>Reset common Cargo build profile options (<code>codegen-units</code>, <code>lto</code>, <code>strip</code>, etc.)</li>
+                        <li>Configure cargo for debug mode</li>
+                        <li>Use fewer dependencies</li>
+                        <li>Design with the <a href="https://en.wikipedia.org/wiki/Unix_philosophy">UNIX Philosophy</a>, namely <em>Make each program do one thing well.  Not a hundred features poorly.</em></li>
+                        <li>Keep the host awake</li>
+                        <li>Reserve cross compilation as a release-time step, distinct from more rapid development tasks</li>
+                        <li>Perform cross compilation in a CI/CD pipeline with more CPU, disk, and RAM resources</li>
+                        <li>Exclude more kinds of targets (e.g. 32 bit targets, GNU targets, or targets with niche support, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+            <footer id="footer" class="p-4 text-center mt-auto">
+                <p>
+                    <a href="https://bsky.app/profile/n4j33m.bsky.social"  data-bs-toggle="tooltip" data-bs-placement="top" title="Bluesky"><i class="bi bi-bluesky fs-4 me-1"></i></a>
+                    <a href="https://www.qrzcq.com/call/N4JMA" data-bs-toggle="tooltip" data-bs-placement="top" title="Ham"><i class="bi bi-broadcast fs-4"></i></a>
+                </p>
+                <p class="fst-italic">
+                    Copyright (c) Andrew Pennebaker. All rights reserved.
+                </p>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js" integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.toc@0.4.0/jquery.toc.min.js"></script>
+    <script src="toc.js"></script>
+    <script src="clipboard.js"></script>
+</body>
+</html>

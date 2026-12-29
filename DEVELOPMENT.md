@@ -9,6 +9,7 @@ For advanced operations, such as linting, we further supplement with some softwa
 * a UNIX-like environment (e.g. [WSL](https://learn.microsoft.com/en-us/windows/wsl/))
 * [Docker](https://www.docker.com/)
 * [make](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/make.html)
+* [mandoc](https://mandoc.bsd.lv/)
 * [rustup](https://rustup.rs/)
 * Provision additional dev tools with `make -f install.mk`
 
@@ -28,6 +29,12 @@ We automate engineering tasks.
 
 ```sh
 make
+```
+
+## Mandoc
+
+```sh
+make mandoc
 ```
 
 ## Install

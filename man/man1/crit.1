@@ -1,0 +1,108 @@
+.Dd December 28, 2026
+.Dt CRIT 1
+.Os
+.Sh NAME
+.Nm crit
+.Nd Rust meta compiler
+.Sh SYNOPSIS
+.Nm
+[OPTIONS] [-- <CROSS OPTIONS>]
+.Sh DESCRIPTION
+.Nm
+automates cross compiling Rust applications for many different kinds of target platforms.
+.Sh OUTPUT
+.Ar .crit/bin/
+.Sh OPTIONS
+.Fl -b --banner Ar <dir>
+.Pp
+Nest artifacts with a futher subdirectory
+.Ar <dir>
+label.
+.Pp
+.Fl -c --clean
+.Pp
+Remove artifacts directory and Docker containers.
+.Pp
+.Fl -d --debug
+.Pp
+Enable additional logging.
+.Pp
+.Fl -h --help
+.Pp
+Show usage menu.
+.Pp
+.Fl -v --version
+.Pp
+Show version banner.
+.Pp
+.Fl - Ar <CROSS OPTIONS>
+.Pp
+Forward
+.Ar <CROSS OPTIONS>
+to
+.Li cross
+\&.
+.Sh FILES
+.Ar ./crit.toml
+.Pp
+Default config file.
+.Sh EXAMPLES
+.Nm
+uses
+.Lk https://toml.io/en/ "TOML"
+configuration syntax.
+.Bd -literal
+banner = "voicemail"
+#
+# cross_args = []
+#
+# Targets
+# rustup target list
+#
+arch   = [ "aarch64", "x86_64" ]
+vendor = [ "unknown" ]
+os     = [ "linux" ]
+abi    = [ "gnu" ]
+.Ed
+.Ss Debrief
+.Bl -bullet
+.It
+We declare an application named
+.Ar voicemail
+\&.
+.It
+Optionally, persist
+.Li cross
+options with
+.Ar cross_args
+\&.
+.It
+We populate
+.Ar arch
+,
+.Ar vendor
+,
+.Ar os
+, and
+.Ar abi
+elements for two rustup target combinations:
+.Ar aarch64-unknown-linux-gnu
+and
+.Ar x86_64-unknown-linux-gnu
+\&.
+.El
+.Sh EXIT STATUS
+.Xr style(9)
+.Sh BUGS
+.Lk https://github.com/mcandre/crit/issues "GitHub Issues"
+.Sh AUTHORS
+Andrew Pennebaker <n4jm4@pm.me>
+.Sh WWW
+.Lk https://mcandre.github.io/crit/ "Homepage"
+.Pp
+.Lk https://crates.io/crates/crit "Crate"
+.Pp
+.Lk https://docs.rs/crit/latest/crit/ "API Docs"
+.Sh SEE ALSO
+.Xr cargo 1 ,
+.Xr rustc 1

@@ -1,17 +1,14 @@
 [package]
-name = "demo"
-description = "Demo applications"
+name = "voicemail"
+description = "Leedle leedle leedle lee"
 version = "0.0.1"
 edition = "2024"
-authors = ["Andrew Pennebaker <andrew.pennebaker@gmail.com>"]
-license = "BSD-2-Clause"
+authors = ["Patrick Star <patrick.star@rock.local>"]
+license = "0BSD"
 exclude = [
     ".crit",
 ]
 
 [[bin]]
-name = "hello"
-path = "src/hello.rs"
-
-[profile.release]
-strip = "symbols"
+name = "voicemail"
+path = "voicemail.rs"

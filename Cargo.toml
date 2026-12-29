@@ -1,10 +1,11 @@
 [package]
 name = "crit"
-description = "Rust cross-compiler"
+description = "Rust meta compiler"
 version = "0.0.20"
 edition = "2024"
 authors = ["Andrew Pennebaker <n4jm4@pm.me>"]
 license = "0BSD"
+homepage = "https://mcandre.github.io/crit/"
 repository = "https://github.com/mcandre/crit"
 exclude = [
     "*.mk",

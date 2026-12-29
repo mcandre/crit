@@ -1,10 +1,8 @@
-# DEMO APPS
-
-# EXAMPLES
+# EXAMPLE
 
 ```console
-$ hello
-Hello World!
+% voicemail
+No, this is Patrick!
 ```
 
 # REQUIREMENTS
@@ -23,18 +21,18 @@ Hello World!
 # BUILD & INSTALL
 
 ```console
-$ cargo install --bins --path .
+cargo install --bins --path .
 ```
 
 # UNINSTALL
 
 ```console
-$ cargo uninstall demo
+cargo uninstall voicemail
 ```
 
 # PORT
 
 ```console
-$ crit -b hello-0.0.1
-$ sh -c "cd .crit/bin && tar czf hello-0.0.1.tgz hello-0.0.1"
+% crit -b voicemail-0.0.1
+% sh -c "cd .crit/bin && tar czf voicemail-0.0.1.tgz voicemail-0.0.1"
 ```
