@@ -25,8 +25,8 @@
     --bs-warning: #f9e2af;       /* Pastel Butter */
     --bs-warning-rgb: 249, 226, 175;
 
-    --bs-danger: #f55c5c;        /* Pastel Embers */
-    --bs-danger-rgb: 245, 92, 92;
+    --bs-danger: #eb0130;        /* Pastel Embers */
+    --bs-danger-rgb: 235, 1, 48;
 
     /* Links */
     --bs-link-color: #b4befe;
@@ -60,8 +60,8 @@
 }
 
 [data-bs-theme="dark"] .btn-outline-danger {
-    --bs-btn-color: #f55c5c;
-    --bs-btn-border-color: #f55c5c;
-    --bs-btn-hover-bg: #f55c5c;
+    --bs-btn-color: #eb0130;
+    --bs-btn-border-color: #eb0130;
+    --bs-btn-hover-bg: #eb0130;
     --bs-btn-hover-color: #11111b;
 }
